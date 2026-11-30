@@ -1,7 +1,8 @@
-<<<<<<< HEAD
 class Player:
-    pass
+    def __init__(self, score):
+        self.score = score
     
-=======
-#Code
->>>>>>> 24fc0fb1018e69b82b8097b98dbc407e34be7edf
+    def get_score(self):
+        return self.score
+            
+   
