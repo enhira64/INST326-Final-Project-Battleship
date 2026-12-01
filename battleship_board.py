@@ -31,4 +31,155 @@ class Board:
 
   def place_ship(self, position, length, ship_type, direction): """puts ship on board and checks the placement"""
     letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-  
+
+
+    if position.getY() not in letters:
+      return False
+
+    row = letters.index(position.getY())
+    col = position.getX() -1
+
+
+
+    if row < 0 or col >= self.size:
+      return False
+
+    if col < 0 or col >= self.size:
+      return False
+
+    if length <= 0:
+      return False
+
+    if ship_type not in ["b", "d", "a", "s", "c"]:
+        return False
+
+    if direction == "H":
+      if col + length > self.size:
+        return False
+
+
+      for i in range(length):
+        if self.positions[row][col + i].getType() != ".":
+          return False
+
+      for i in range(length):
+        self.poisitions[row][col + i].setType(ship_type)
+
+
+    elif direction == "V":
+      if row + length > self.size:
+        return False
+
+
+      for i in range(length):
+        if self.positions[row + i][col].getType() != ".";
+          return False
+
+      for i in range(length):
+        self.positions[row + i][col].setType(ship_type)
+
+
+    else:
+      return False
+
+
+    return True
+
+
+
+
+
+  def __str__(self):
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    board = " "
+
+
+    for col in range(self.size)
+      board += str(col + 1) + " "
+
+
+    board += "\n"
+
+
+    for row in range(self.size):
+      board += letters[row] + " "
+
+
+      for col in range(self.size);
+        board += self.positions[row][col].getType() + " "
+
+      board += "\n"
+
+
+    return board
+     """contributor: Brian C
+  technique: 14 composition """
+
+
+
+  def show_board(self): """shows the current board"""
+    print(self)
+
+
+  def up(self, position): """number of open spaces below a position"""
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    
+    row = letters.index(positions.getY())
+    col = positions.getX() - 1
+
+    count = 0
+
+
+    for i in range(row - 1, -1, -1):
+      if self.positions[i][col].getType() == ".":
+        count += 1
+      else:
+        break
+
+
+    return count
+
+
+
+    def left(self, position): """number of spaces on on the left"""
+      letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+      row = letters.index(positions.getY())
+      col = positions.getX() - 1
+
+      count = 0
+
+
+      for i in range(col - 1, -1, -1):
+        if self.positions[row][i].getType() == ",":
+          count += 1
+        else:
+          break
+
+
+      return count
+
+
+
+
+    def right(self, positions):
+      letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+      row = letters.index(positionss.getY())
+      col = positions.getX() - 1
+
+      count = 0
+
+      for i in range(col + 1, self.size):
+        if self.positions[row][i].getType() == ".":
+          count += 1
+        else:
+          break
+
+
+      return count
+    
+
+
+
+
