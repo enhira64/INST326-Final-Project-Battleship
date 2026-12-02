@@ -1,9 +1,50 @@
+class Position:
+  """Represents one position on the battleship Board"""
+  
+  def __init__(self, pos_X, pos_Y, type="."):
+        self.pos_X = pos_X  
+        self.pos_Y = pos_Y
+        self.ship_types = ["b", "d","a", "s","c"]
+        self.valid_types = ["x", "o", "."] + self.ship_types
+        self.type = type
+        
+  def getX(self):
+      return self.pos_X
+    
+  def getY(self):
+      return self.pos_Y
+    
+  def getType(self): 
+      return self.type
+      
+  def setType(self, type):
+      if type not in self.valid_types:
+        raise ValueError("Invalid position") 
+      self.type = type
+      
+  def isOpen(self):
+      if self.type == "x" or self.type == "o":
+        return False
+      else:
+        return True
+  
+  def hit(self):
+      if not self.isOpen():
+        return None
+      if self.type in self.ship_types:
+          self.type = "x"
+          return True 
+      else:
+        self.type = "o"
+        return False
+        
+    
+
 class Board:
   """ the battleship board game"""
 
   
   def __init__(self, size=10): """makes board and its positions"""
-    
     self.size = size
     self.positions = []
     letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
