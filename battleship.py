@@ -1,11 +1,23 @@
 class Player:
-    def __init__(self, score):
+    def __init__(self, score=0):
+        """
+        Contributed to by Immama K, Arjun A
+        """
+        
         self.score = score
+        self.board = Board()
     
     def get_score(self):
+        """
+        Contributed to by Immama K
+        """
         return self.score
 
     def shoot(self, board):
+        """
+        Contributed to by Immama K, Arjun A
+        """
+        
         letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         size = board.getBoardSize()
         last_letter = letters[size - 1]
@@ -34,6 +46,17 @@ class Player:
             if position.getType() in ("x", "o"):
                 print("You already shot there. Pick a different spot.")
                 continue
-            return position
             
-   
+            if position.hit():
+                print('Successful hit.')
+            else:
+                print('Miss.')
+            
+            return position
+    
+    def getBoard(self):
+        """
+        Contributed to by Arjun A
+        """
+        
+        return f'Your Board: \n {self.board} \n'
