@@ -1,4 +1,4 @@
-import battleship_board.py
+import battleship_board.py as b
 class Player:
     def __init__(self, score=0):
         """
@@ -6,7 +6,7 @@ class Player:
         """
         
         self.score = score
-        self.board = Board()
+        self.board = b.Board()
     
     def get_score(self):
         """
