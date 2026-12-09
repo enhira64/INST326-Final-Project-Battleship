@@ -1,7 +1,7 @@
 import re
-import battleship.py as p
-import battleship_board.py as b
-import computer.py as c
+import battleship as p
+import battleship_board as b
+import computer as c
 def main():
     """
     Contributed to by Arjun A, Emmanuel N
