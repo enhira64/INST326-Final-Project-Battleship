@@ -1,3 +1,4 @@
+import random
 class Computer():
     """
     Class Contributed to by Arjun A
