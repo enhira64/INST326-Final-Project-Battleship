@@ -1,6 +1,6 @@
 import random
 import battleship_board as b
-import battleship.py as p
+import battleship as p
 class Computer():
     """
     Class Contributed to by Arjun A
