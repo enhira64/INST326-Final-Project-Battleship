@@ -1,6 +1,6 @@
 import random
-import battleship_board
-import battleship.py
+import battleship_board as b
+import battleship.py as p
 class Computer():
     """
     Class Contributed to by Arjun A
@@ -11,7 +11,7 @@ class Computer():
         """
         self.score = 0
         self.mode = mode
-        self.board = Board()
+        self.board = b.Board()
         self.mediumToggle = True
         self.directionToggle = 0
         self.hardToggle = 0
@@ -23,7 +23,7 @@ class Computer():
         while True:
             if len(types) == 0:
                 break
-            if (self.board.place_ship(Position(random.randint(1, 10), letters[random.randint(0, 9)]), lengths[-1], types[-1], directions[random.randint(0, 1)])):
+            if (self.board.place_ship(b.Position(random.randint(1, 10), letters[random.randint(0, 9)]), lengths[-1], types[-1], directions[random.randint(0, 1)])):
                 lengths.pop()
                 types.pop()
                 continue
@@ -149,7 +149,7 @@ class Computer():
         Contributed to by Arjun A
         """
         
-        hidden = Board()
+        hidden = b.Board()
         for i in range(0, hidden.size):
             for j in range(0, hidden.size):
                 if self.board.positions[i][j].getType() == 'x' or self.board.positions[i][j].getType() == 'o':
