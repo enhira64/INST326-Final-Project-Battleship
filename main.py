@@ -1,4 +1,7 @@
 import re
+import battleship.py
+import battleship_board.py
+import computer.py
 def main():
     """
     Contributed to by Arjun A, Emmanuel N
