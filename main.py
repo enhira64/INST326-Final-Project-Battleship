@@ -1,14 +1,14 @@
 import re
-import battleship.py
-import battleship_board.py
-import computer.py
+import battleship.py as p
+import battleship_board.py as b
+import computer.py as c
 def main():
     """
     Contributed to by Arjun A, Emmanuel N
     Pair Programming, Driven by Arjun, Navigated by Emmanuel
     """
     
-    user = Player()
+    user = p.Player()
     while True:
         diff = input('Please enter Computer difficulty (Easy/Medium/Hard): ')
         if diff == 'Easy':
@@ -16,7 +16,7 @@ def main():
         else:
             print('Invalid difficult, please try again.')
 
-    computer = Computer('Easy')
+    computer = c.Computer('Easy')
 
     # Loop for user placing ships
     types = ['b', 'd', 'a', 's', 'c']
@@ -36,7 +36,7 @@ def main():
             continue
         print('\nPlease enter the direction the ship goes from the initial coordinate.')
         direction = input('Type H for horizontal, V for vertical: ').upper()
-        if board.place_ship(Position(int(coord.group()[1].upper()), coord.group()[0]), lengths[-1], types[-1], direction):
+        if board.place_ship(p.Position(int(coord.group()[1].upper()), coord.group()[0]), lengths[-1], types[-1], direction):
             types.pop()
             lengths.pop()
             print('\nPlaced!')
