@@ -36,12 +36,11 @@ def main():
             continue
         print('\nPlease enter the direction the ship goes from the initial coordinate.')
         direction = input('Type H for horizontal, V for vertical: ').upper()
-        if board.place_ship(b.Position(int(coord.group()[1].upper()), coord.group()[0]), lengths[-1], types[-1], direction):
+        if board.place_ship(b.Position(int(coord.group()[1]), coord.group()[0].upper()), lengths[-1], types[-1], direction):
             types.pop()
             lengths.pop()
-            print('\nPlaced!')
             print(user.getBoard())
-            print('\n')
+            print('Placed!')
         else:
             print('Invalid direction, retry.')
             
