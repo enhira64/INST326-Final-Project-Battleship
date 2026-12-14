@@ -158,7 +158,7 @@ class Board:
         print(self)
 
     def up(self, position):
-        """returns number of open spaces above a position
+        """returns number of hits and open spaces above a position
 
         Contributor: Brian C
         """
@@ -167,18 +167,21 @@ class Board:
         row = letters.index(position.getY())
         col = position.getX() - 1
 
-        count = 0
+        hits = 0
+        open_spaces = 0
 
         for i in range(row - 1, -1, -1):
-            if self.positions[i][col].isOpen():
-                count += 1
+            if self.positions[i][col].getType() == "x":
+                hits += 1
+            elif self.positions[i][col].isOpen():
+                open_spaces += 1
             else:
                 break
 
-        return count
+        return [hits, open_spaces]
 
     def down(self, position):
-        """returns number of open spaces under a position
+        """returns number of hits and open spaces below a position
 
         Contributor: Brian C
         """
@@ -187,18 +190,21 @@ class Board:
         row = letters.index(position.getY())
         col = position.getX() - 1
 
-        count = 0
+        hits = 0
+        open_spaces = 0
 
         for i in range(row + 1, self.size):
-            if self.positions[i][col].isOpen():
-                count += 1
+            if self.positions[i][col].getType() == "x":
+                hits += 1
+            elif self.positions[i][col].isOpen():
+                open_spaces += 1
             else:
                 break
 
-        return count
+        return [hits, open_spaces]
 
     def left(self, position):
-        """returns number of open spaces on the left
+        """returns number of hits and open spaces to the left
 
         Contributor: Brian C
         """
@@ -207,18 +213,21 @@ class Board:
         row = letters.index(position.getY())
         col = position.getX() - 1
 
-        count = 0
+        hits = 0
+        open_spaces = 0
 
         for i in range(col - 1, -1, -1):
-            if self.positions[row][i].isOpen():
-                count += 1
+            if self.positions[row][i].getType() == "x":
+                hits += 1
+            elif self.positions[row][i].isOpen():
+                open_spaces += 1
             else:
                 break
 
-        return count
+        return [hits, open_spaces]
 
     def right(self, position):
-        """returns number of open spaces on the right
+        """returns number of hits and open spaces to the right
 
         Contributor: Brian C
         """
@@ -227,15 +236,18 @@ class Board:
         row = letters.index(position.getY())
         col = position.getX() - 1
 
-        count = 0
+        hits = 0
+        open_spaces = 0
 
         for i in range(col + 1, self.size):
-            if self.positions[row][i].isOpen():
-                count += 1
+            if self.positions[row][i].getType() == "x":
+                hits += 1
+            elif self.positions[row][i].isOpen():
+                open_spaces += 1
             else:
                 break
 
-        return count
+        return [hits, open_spaces]
     
     def checkFinish(self):
         """
