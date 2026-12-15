@@ -5,25 +5,25 @@ class Computer():
     """
     Class Contributed to by Arjun A
     """
-    def __init__(self, mode):
+    def __init__(self, mode, size=10):
         """
-        Contributed to by Arjun A
+        Contributed to by Arjun A, Immama K
         """
         self.score = 0
         self.mode = mode
-        self.board = b.Board()
+        self.board = b.Board(size)
         self.mediumToggle = True
         self.directionToggle = 0
         self.hardToggle = 0
         
         types = ['b', 'd', 'a', 's', 'c']
-        letters = 'ABCDEFGHIJ'
+        letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:size]
         lengths = [4, 2, 5, 3, 3]
         directions = ['H', 'V']
         while True:
             if len(types) == 0:
                 break
-            if (self.board.place_ship(b.Position(random.randint(1, 10), letters[random.randint(0, 9)]), lengths[-1], types[-1], directions[random.randint(0, 1)])):
+            if (self.board.place_ship(b.Position(random.randint(1, size), letters[random.randint(0, size - 1)]), lengths[-1], types[-1], directions[random.randint(0, 1)])):
                 lengths.pop()
                 types.pop()
                 continue
@@ -146,10 +146,10 @@ class Computer():
     
     def getBoard(self):
         """
-        Contributed to by Arjun A
+        Contributed to by Arjun A, Immama K
         """
         
-        hidden = b.Board()
+        hidden = b.Board(self.board.size)
         for i in range(0, hidden.size):
             for j in range(0, hidden.size):
                 if self.board.positions[i][j].getType() == 'x' or self.board.positions[i][j].getType() == 'o':
