@@ -8,11 +8,19 @@ scores = []
 
 def main():
     """
-    Contributed to by Arjun A, Emmanuel N
+    Contributed to by Arjun A, Emmanuel N, Immama K
     Pair Programming, Driven by Arjun, Navigated by Emmanuel
     """
+
+    while True:
+        raw = input('Please enter the board size (6-26, e.g. 10): ')
+        if raw.isdigit() and 6 <= int(raw) <= 26:
+            size = int(raw)
+            break
+        print('Invalid size, please try again')
+    last = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[size - 1]
     
-    user = p.Player()
+    user = p.Player(size=size)
     while True:
         diff = input('Please enter Computer difficulty (Easy/Medium/Hard): ')
         if diff == 'Easy':
@@ -20,27 +28,27 @@ def main():
         else:
             print('Invalid difficult, please try again.')
 
-    computer = c.Computer('Easy')
+    computer = c.Computer('Easy', size)
 
     # Loop for user placing ships
     types = ['b', 'd', 'a', 's', 'c']
     lengths = [4, 2, 5, 3, 3]
     print('The ships are designated as B, D, A, S, and C. The Battleship has a length of 4,')
     print('the Destroyer has a length of 2, the Aircraft Carrier is 5, Submarine 3, and Cruise 3.')
-    print('Input positions as (YX). Y is a letter A-J, X is a number 1-10')
+    print(f'Input positions as (YX). Y is a letter A-{last}, X is a number 1-{size}')
     print('Note that ships extend to the right or downwards only from the initial position.')
     while True:
         if len(types) == 0:
             break
         board = user.board
         base = input(f"Please pick the location of the end of the ship designated as {types[-1]} (length {lengths[-1]}): ")
-        coord = re.fullmatch(r'[A-Ja-j](?:10|[1-9])', base)
-        if not coord:
+        coord = re.fullmatch(r'([A-Za-z])(\d{1,2})', base.strip())
+        if not coord or coord.group(1).upper() > last or not (1 <= int(coord.group(2)) <= size):
             print('Invalid Coordinate, retry.')
             continue
         print('\nPlease enter the direction the ship goes from the initial coordinate.')
         direction = input('Type H for horizontal, V for vertical: ').upper()
-        if board.place_ship(b.Position(int(coord.group()[1]), coord.group()[0].upper()), lengths[-1], types[-1], direction):
+        if board.place_ship(b.Position(int(coord.group(2)), coord.group(1).upper()), lengths[-1], types[-1], direction):
             types.pop()
             lengths.pop()
             print(user.getBoard())
@@ -103,13 +111,10 @@ def ask_play_again():
 
 
 if __name__ == '__main__':
-     """
-     Contributed to by Immama K
-     """
-    
+    #Contributed to by Immama K
     while True:
         scores.append(main())
         show_score()
-        if not ask_Play_again():
+        if not ask_play_again():
             break
     print('\nThanks for playing! :)')
