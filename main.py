@@ -2,6 +2,10 @@ import re
 import battleship as p
 import battleship_board as b
 import computer as c
+
+# One entry per game played: True = player won, False = computer won.
+scores = []
+
 def main():
     """
     Contributed to by Arjun A, Emmanuel N
@@ -72,6 +76,34 @@ def main():
         
     else:
         print('\nYou lost!\n')
+        
+    return winner
+
+def show_score():
+    """Contributed to by Immama K"""
+    
+    wins = scores.count(True)
+    losses = scores.count(False)
+    print(f'Score - You: {wins} Computer: {losses} (games played: {len(scores)})')
+
+def ask_play_again():
+    """Contributed to by Immama K"""
+    
+    while True:
+        answer = input('Would you like to play again? (y/n): ').strip().lower()
+        if answer in ('y', 'yes'):
+            return True
+        if answer in ('n', 'no'):
+            return False
+        print('Please enter y or n.')
 
 
-main()
+if __name__ == '__main__':
+     """Contributed to by Immama K"""
+    
+    while True:
+        scores.append(main())
+        show_score()
+        if not ask_Play_again():
+            break
+    print('\nThanks for playing! :)')
