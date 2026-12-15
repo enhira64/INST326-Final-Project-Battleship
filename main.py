@@ -80,14 +80,18 @@ def main():
     return winner
 
 def show_score():
-    """Contributed to by Immama K"""
+    """
+    Contributed to by Immama K
+    """
     
     wins = scores.count(True)
     losses = scores.count(False)
     print(f'Score - You: {wins} Computer: {losses} (games played: {len(scores)})')
 
 def ask_play_again():
-    """Contributed to by Immama K"""
+    """
+    Contributed to by Immama K
+    """
     
     while True:
         answer = input('Would you like to play again? (y/n): ').strip().lower()
@@ -99,7 +103,9 @@ def ask_play_again():
 
 
 if __name__ == '__main__':
-     """Contributed to by Immama K"""
+     """
+     Contributed to by Immama K
+     """
     
     while True:
         scores.append(main())
