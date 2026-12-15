@@ -1,12 +1,12 @@
 import battleship_board as b
 class Player:
-    def __init__(self, score=0):
+    def __init__(self, score=0, size=10):
         """
         Contributed to by Immama K, Arjun A
         """
         
         self.score = score
-        self.board = b.Board()
+        self.board = b.Board(size)
     
     def get_score(self):
         """
