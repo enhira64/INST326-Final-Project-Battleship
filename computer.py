@@ -5,13 +5,13 @@ class Computer():
     """
     Class Contributed to by Arjun A
     """
-    def __init__(self, mode):
+    def __init__(self, mode, size=10):
         """
         Contributed to by Arjun A
         """
         self.score = 0
         self.mode = mode
-        self.board = b.Board()
+        self.board = b.Board(10)
         self.mediumToggle = True
         self.directionToggle = 0
         self.hardToggle = 0
@@ -41,8 +41,8 @@ class Computer():
         check = 0
         if self.mode == 'Easy':
             while True:
-                row = random.randint(0, other.size-1)
-                col = random.randint(0, other.size-1)
+                row = random.randint(0, other.getBoardSize()-1)
+                col = random.randint(0, other.getBoardSize-1)
                 if other.positions[col][row].isOpen():
                     other.positions[col][row].hit()
                     break
@@ -60,8 +60,8 @@ class Computer():
                             break
             if not check:
                 while True:
-                    row = random.randint(0, other.size-1)
-                    col = random.randint(0, other.size-1)
+                    row = random.randint(0, other.getBoardSize()-1)
+                    col = random.randint(0, other.getBoardSize()-1)
                     if other.positions[col][row].isOpen():
                         other.positions[col][row].hit()
                         break
@@ -146,8 +146,8 @@ class Computer():
         """
         
         hidden = b.Board()
-        for i in range(0, hidden.size):
-            for j in range(0, hidden.size):
+        for i in range(0, hidden.getBoardSize()):
+            for j in range(0, hidden.getBoardSize()):
                 if self.board.positions[i][j].getType() in ['x', 'o']:
                     hidden.positions[i][j].setType(self.board.positions[i][j].getType())
                 
