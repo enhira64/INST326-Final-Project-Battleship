@@ -77,60 +77,60 @@ class Computer():
                     'V': 22, 'W': 23, 'X': 24, 'Y': 25, 'Z': 26}
         
         if (other.up(pos)[0] > 0) and (other.up(pos)[1] > 0):
-            print('up found')
+            # print('up found')
             for i in range(1, converts[pos.getY()]):
                 if other.positions[converts[pos.getY()]-i-1][pos.getX()-1].isOpen():
                     other.positions[converts[pos.getY()]-i-1][pos.getX()-1].hit()
                     break
         elif (other.right(pos)[0] > 0) and (other.right(pos)[1] > 0):
-            print('right found')
+            # print('right found')
             for i in range(1, other.getBoardSize()-pos.getX()):
                 if other.positions[converts[pos.getY()]-1][pos.getX()+i-1].isOpen():
                     other.positions[converts[pos.getY()]-1][pos.getX()+i-1].hit()
                     break
         elif (other.down(pos)[0] > 0) and (other.down(pos)[1] > 0):
-            print('down found')
+            # print('down found')
             for i in range(1, other.getBoardSize()-converts[pos.getY()]):
                 if other.positions[converts[pos.getY()]+i-1][pos.getX()-1].isOpen():
                     other.positions[converts[pos.getY()]+i-1][pos.getX()-1].hit()
                     break
         elif (other.left(pos)[0] > 0) and (other.left(pos)[1] > 0):
-            print('left found')
+            # print('left found')
             for i in range(1, pos.getX()):
                 if other.positions[converts[pos.getY()]-1][pos.getX()-i-1].isOpen():
                     other.positions[converts[pos.getY()]-1][pos.getX()-i-1].hit()
                     break
         else:
             if (other.up(pos)[1] > 0):
-                print('up found')
+                # print('up found')
                 for i in range(1, converts[pos.getY()]):
                     if other.positions[converts[pos.getY()]-i-1][pos.getX()-1].isOpen():
                         print(pos.getX()-1, converts[pos.getY()]-i-1)
                         other.positions[converts[pos.getY()]-i-1][pos.getX()-1].hit()
                         break
             elif (other.right(pos)[1] > 0):
-                print('right found')
+                # print('right found')
                 for i in range(1, other.getBoardSize()-pos.getX()):
                     if other.positions[converts[pos.getY()]-1][pos.getX()+i-1].isOpen():
                         print(pos.getX()+i-1, converts[pos.getY()]-1)
                         other.positions[converts[pos.getY()]-1][pos.getX()+i-1].hit()
                         break
             elif (other.down(pos)[1] > 0):
-                print('down found')
+                # print('down found')
                 for i in range(1, other.getBoardSize()-converts[pos.getY()]):
                     if other.positions[converts[pos.getY()]+i-1][pos.getX()-1].isOpen():
                         print(pos.getX()-1, converts[pos.getY()]+i-1)
                         other.positions[converts[pos.getY()]+i-1][pos.getX()-1].hit()
                         break
             elif (other.left(pos)[1] > 0):
-                print('left found')
+                # print('left found')
                 for i in range(1, pos.getX()):
                     if other.positions[converts[pos.getY()]-1][pos.getX()-i-1].isOpen():
                         print(pos.getX()-i-1, converts[pos.getY()]-1)
                         other.positions[converts[pos.getY()]-1][pos.getX()-i-1].hit()
                         break
             else:
-                print('none found')
+                # print('none found')
                 return False
         return True
     
