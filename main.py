@@ -22,13 +22,13 @@ def main():
     
     user = p.Player(size=size)
     while True:
-        diff = input('Please enter Computer difficulty (Easy/Medium/Hard): ')
-        if diff == 'Easy':
+        diff = input('Please enter Computer difficulty (Easy/Normal): ')
+        if diff in ['Easy', 'Normal']:
             break;
         else:
-            print('Invalid difficult, please try again.')
+            print('Invalid difficulty, please try again.')
 
-    computer = c.Computer('Easy', size)
+    computer = c.Computer(diff, size)
 
     # Loop for user placing ships
     types = ['b', 'd', 'a', 's', 'c']
