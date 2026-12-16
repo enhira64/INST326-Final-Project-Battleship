@@ -5,25 +5,25 @@ class Computer():
     """
     Class Contributed to by Arjun A
     """
-    def __init__(self, mode, size=10):
+    def __init__(self, mode):
         """
-        Contributed to by Arjun A, Immama K
+        Contributed to by Arjun A
         """
         self.score = 0
         self.mode = mode
-        self.board = b.Board(size)
+        self.board = b.Board()
         self.mediumToggle = True
         self.directionToggle = 0
         self.hardToggle = 0
         
         types = ['b', 'd', 'a', 's', 'c']
-        letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:size]
+        letters = 'ABCDEFGHIJ'
         lengths = [4, 2, 5, 3, 3]
         directions = ['H', 'V']
         while True:
             if len(types) == 0:
                 break
-            if (self.board.place_ship(b.Position(random.randint(1, size), letters[random.randint(0, size - 1)]), lengths[-1], types[-1], directions[random.randint(0, 1)])):
+            if (self.board.place_ship(b.Position(random.randint(1, 10), letters[random.randint(0, 9)]), lengths[-1], types[-1], directions[random.randint(0, 1)])):
                 lengths.pop()
                 types.pop()
                 continue
@@ -47,95 +47,91 @@ class Computer():
                     other.positions[col][row].hit()
                     break
                 
-        elif self.mode == 'Medium':
-            firstPosList = [pos for pos in other.positions if pos.isOpen()]
-            mid = len(firstPosList) // 2
-            secondPosList = firstPosList[mid:]
-            firstPosList = firstPosList[:mid]
-            if self.mediumToggle:
-                # self.searchShot(self, firstPosList, other)
-                self.mediumToggle = not self.mediumToggle
-            else:
-                # self.searchShot(self, secondPosList, other)
-                self.mediumToggle = not self.mediumToggle
-                
-        elif self.mode == 'Hard':
-            # Implement hard mode
-            firstPosList = [pos for pos in other.positions if pos.isOpen()]
-            
-            pass
+        else: # Don't need to check if proper difficulty is inputted, already done.
+            check = False
+            for row in other.positions:
+                if check:
+                    break
+                availables = [pos for pos in row if pos.getType() == 'x']
+                if availables != []:
+                    for pos in availables:
+                        if self.searchShot(pos, other):
+                            check = True
+                            break
+            if not check:
+                while True:
+                    row = random.randint(0, other.size-1)
+                    col = random.randint(0, other.size-1)
+                    if other.positions[col][row].isOpen():
+                        other.positions[col][row].hit()
+                        break
+                        
+    def searchShot(self, pos, other):
+        """
+        Contributed to by Arjun A
+        Other is player board
+        """
+        converts = {'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5, 'F': 6, 'G': 7, 
+                    'H': 8, 'I': 9, 'J': 10, 'K': 11, 'L': 12, 'M': 13, 'N': 14, 
+                    'O': 15, 'P': 16, 'Q': 17, 'R': 18, 'S': 19, 'T': 20, 'U': 21, 
+                    'V': 22, 'W': 23, 'X': 24, 'Y': 25, 'Z': 26}
+        
+        if (other.up(pos)[0] > 0) and (other.up(pos)[1] > 0):
+            print('up found')
+            for i in range(1, converts[pos.getY()]):
+                if other.positions[converts[pos.getY()]-i-1][pos.getX()-1].isOpen():
+                    other.positions[converts[pos.getY()]-i-1][pos.getX()-1].hit()
+                    break
+        elif (other.right(pos)[0] > 0) and (other.right(pos)[1] > 0):
+            print('right found')
+            for i in range(1, other.getBoardSize()-pos.getX()):
+                if other.positions[converts[pos.getY()]-1][pos.getX()+i-1].isOpen():
+                    other.positions[converts[pos.getY()]-1][pos.getX()+i-1].hit()
+                    break
+        elif (other.down(pos)[0] > 0) and (other.down(pos)[1] > 0):
+            print('down found')
+            for i in range(1, other.getBoardSize()-converts[pos.getY()]):
+                if other.positions[converts[pos.getY()]+i-1][pos.getX()-1].isOpen():
+                    other.positions[converts[pos.getY()]+i-1][pos.getX()-1].hit()
+                    break
+        elif (other.left(pos)[0] > 0) and (other.left(pos)[1] > 0):
+            print('left found')
+            for i in range(1, pos.getX()):
+                if other.positions[converts[pos.getY()]-1][pos.getX()-i-1].isOpen():
+                    other.positions[converts[pos.getY()]-1][pos.getX()-i-1].hit()
+                    break
         else:
-            pass
-                        
-    def searchShot(self, list, other):
-        """
-        Contributed to by Arjun A
-        """
-        for pos in list:
-            if pos.isOpen():
-                if other.up(pos) > 0:
-                    pos.hit()
-                    break
-                elif other.right(pos) > 0:
-                    pos.hit()
-                    break
-                elif other.down(pos) > 0:
-                    pos.hit()
-                    break
-                elif other.left(pos) > 0:
-                    pos.hit()
-                    break
-                else:
-                    continue
-    
-    def searchShotHard(self, list, other):
-        """
-        For Hard mode only.
-        Searches and hits a position based on the following criteria.
-        Checks that the position is open, the spaces around it are
-        hits or empty, and the amount in a line are equal to or greater than
-        the smallest remaining ships length.
-        If any positions are already hit, prioritizes them. The more hits in a line,
-        the higher priority.
-        Once prioritized lists of possible positions is made, splits them into three
-        sections each, and uses self.hardToggle to pick section one to use, before hitting
-        the first position in it. 
-        
-        
-        Args: list (list of Position Objects), other (Board object)
-        
-        Side Effects: Changes the opponent's shot position to a hit/miss.
-        
-        Contributed to by Arjun A
-        """
-        # I am half dead while writing this
-        ordered = []
-        shipsLeft = self.shipsLeft(other)
-        for pos in list:
-            up = pos.up('hit')
-            down = pos.down('hit')
-            left = pos.left('hit')
-            right = pos.right('hit')
-            if ((right > 0) and (right('hit') < shipsLeft[0])):
-                if (left > 0):
-                    if ((left + right) < shipsLeft[0]):
-                        pos.hit()
-                        
-                    
-        
-        
-        
-        
-        pass
-    
-    
-    def checkBoard(self):
-        """
-        Contributed to by Arjun A
-        """
-        availables = [pos for pos in self.board.positions if pos.isOpen()]
-        if availables == []:
-            return False
+            if (other.up(pos)[1] > 0):
+                print('up found')
+                for i in range(1, converts[pos.getY()]):
+                    if other.positions[converts[pos.getY()]-i-1][pos.getX()-1].isOpen():
+                        print(pos.getX()-1, converts[pos.getY()]-i-1)
+                        other.positions[converts[pos.getY()]-i-1][pos.getX()-1].hit()
+                        break
+            elif (other.right(pos)[1] > 0):
+                print('right found')
+                for i in range(1, other.getBoardSize()-pos.getX()):
+                    if other.positions[converts[pos.getY()]-1][pos.getX()+i-1].isOpen():
+                        print(pos.getX()+i-1, converts[pos.getY()]-1)
+                        other.positions[converts[pos.getY()]-1][pos.getX()+i-1].hit()
+                        break
+            elif (other.down(pos)[1] > 0):
+                print('down found')
+                for i in range(1, other.getBoardSize()-converts[pos.getY()]):
+                    if other.positions[converts[pos.getY()]+i-1][pos.getX()-1].isOpen():
+                        print(pos.getX()-1, converts[pos.getY()]+i-1)
+                        other.positions[converts[pos.getY()]+i-1][pos.getX()-1].hit()
+                        break
+            elif (other.left(pos)[1] > 0):
+                print('left found')
+                for i in range(1, pos.getX()):
+                    if other.positions[converts[pos.getY()]-1][pos.getX()-i-1].isOpen():
+                        print(pos.getX()-i-1, converts[pos.getY()]-1)
+                        other.positions[converts[pos.getY()]-1][pos.getX()-i-1].hit()
+                        break
+            else:
+                print('none found')
+                return False
         return True
     
     def shipsLeft(self, other):
@@ -146,13 +142,13 @@ class Computer():
     
     def getBoard(self):
         """
-        Contributed to by Arjun A, Immama K
+        Contributed to by Arjun A
         """
         
-        hidden = b.Board(self.board.size)
+        hidden = b.Board()
         for i in range(0, hidden.size):
             for j in range(0, hidden.size):
-                if self.board.positions[i][j].getType() == 'x' or self.board.positions[i][j].getType() == 'o':
+                if self.board.positions[i][j].getType() in ['x', 'o']:
                     hidden.positions[i][j].setType(self.board.positions[i][j].getType())
                 
                 
