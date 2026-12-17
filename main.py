@@ -21,7 +21,7 @@ def main():
         print('Invalid size, please try again')
     last = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[size - 1]
     
-    user = p.Player(size=size)
+    user = p.Player(size)
     while True:
         diff = input('Please enter Computer difficulty (Easy/Normal): ').lower()
         if diff in ['easy', 'normal']:
