@@ -26,10 +26,7 @@ class Position:
       self.type = type
       
   def isOpen(self):
-      if self.type == "x" or self.type == "o":
-        return False
-      else:
-        return True
+      return False if self.type in ("x", "o") else True
   
   def hit(self):
       if not self.isOpen():
