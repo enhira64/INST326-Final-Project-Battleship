@@ -10,6 +10,7 @@ def main():
     """
     Contributed to by Arjun A, Emmanuel N, Immama K
     Pair Programming, Driven by Arjun, Navigated by Emmanuel
+    (Arjun) Claimed Techniques: 11;13
     """
 
     while True:
@@ -111,7 +112,9 @@ def ask_play_again():
 
 
 if __name__ == '__main__':
-    #Contributed to by Immama K
+    """
+    Contributed to by Immama K
+    """
     while True:
         scores.append(main())
         show_score()
