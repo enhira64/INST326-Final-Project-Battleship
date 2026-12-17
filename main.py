@@ -90,6 +90,15 @@ def main():
 
 def show_score():
     """
+    Print the running score across all games played this session.
+
+    Counts wins (True) and losses (False) in the module-level `scores`
+    list and prints them along with the total number of games played,
+    e.g. "Score - You: 2 Computer: 1 (games played: 3)".
+
+    Returns:
+        None
+
     Contributed to by Immama K
     """
     
@@ -99,6 +108,14 @@ def show_score():
 
 def ask_play_again():
     """
+    Ask the player whether they want another game.
+
+    Re-prompts until the player enters y/yes or n/no. Input is
+    case-insensitive and surrounding whitespace is ignored.
+
+    Returns:
+        bool: True if the player wants to play again, False otherwise.
+
     Contributed to by Immama K
     """
     
@@ -112,9 +129,6 @@ def ask_play_again():
 
 
 if __name__ == '__main__':
-    """
-    Contributed to by Immama K
-    """
     while True:
         scores.append(main())
         show_score()
