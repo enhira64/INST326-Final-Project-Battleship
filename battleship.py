@@ -1,4 +1,20 @@
 import battleship_board as b
+
+def check_format(raw):
+     """
+    Returns True if raw is a letter followed by a number, like 'B5'.
+    Contributed to by Immama K
+    """
+    return len(raw) >= 2 and raw[0].isalpha() and raw[1:].isdigit()
+
+def check_bounds(letter, number, size):
+     """
+    Returns True if the letter and number are on a board of this size.
+    Contributed to by Immama K
+    """
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    return letter in letters[:size] and 1 <= number <= size
+    
 class Player:
     def __init__(self, score=0, size=10):
         """
@@ -28,15 +44,15 @@ class Player:
             raw = raw.strip().upper().replace(" ", "")
         
             #Format check
-            if len(raw) < 2 or not raw[0].isalpha() or not raw[1:].isdigit():
-                print("Invalid format. Use a letter then a number, like B5.")
+            if not check_format(raw):
+                print("Invalid format, Use a letter then a number, like B5.")
                 continue
     
             letter = raw[0]
             number = int(raw[1:])
 
             #Bounds check
-            if letter not in letters[:size] or not (1 <= number <= size):
+            if not check_bounds(letter, number, size):
                 print(f"Out of bounds. Letters go A-{last_letter}, numbers 1-{size}.")
                 continue
 
