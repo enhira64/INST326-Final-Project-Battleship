@@ -16,7 +16,7 @@ def check_format(raw):
 
     Contributed to by Immama K
     """
-    return (len(raw) >= 2 and raw[0].isalpha() and int(raw[1]).isdigit() and int(raw[-1]).isdigit())
+    return (len(raw) >= 2 and raw[0].isalpha() and raw[1].isdigit())
 
 def check_bounds(letter, number, size):
     """
