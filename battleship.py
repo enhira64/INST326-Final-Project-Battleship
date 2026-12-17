@@ -19,6 +19,7 @@ class Player:
     def __init__(self, score=0, size=10):
         """
         Contributed to by Immama K, Arjun A
+        (Immama) claimed technique: 2
         """
         
         self.score = score
@@ -33,6 +34,7 @@ class Player:
     def shoot(self, board):
         """
         Contributed to by Immama K, Arjun A
+        (Immama) claimed technique: 3
         """
         
         letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
