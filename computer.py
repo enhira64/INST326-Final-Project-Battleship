@@ -11,19 +11,19 @@ class Computer():
         """
         self.score = 0
         self.mode = mode
-        self.board = b.Board(10)
+        self.board = b.Board(size)
         self.mediumToggle = True
         self.directionToggle = 0
         self.hardToggle = 0
         
         types = ['b', 'd', 'a', 's', 'c']
-        letters = 'ABCDEFGHIJ'
+        letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
         lengths = [4, 2, 5, 3, 3]
         directions = ['H', 'V']
         while True:
             if len(types) == 0:
                 break
-            if (self.board.place_ship(b.Position(random.randint(1, 10), letters[random.randint(0, 9)]), lengths[-1], types[-1], directions[random.randint(0, 1)])):
+            if (self.board.place_ship(b.Position(random.randint(1, self.board.getBoardSize()), letters[random.randint(0, self.board.getBoardSize()-1)]), lengths[-1], types[-1], directions[random.randint(0, 1)])):
                 lengths.pop()
                 types.pop()
                 continue
