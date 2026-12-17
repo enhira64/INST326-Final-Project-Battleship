@@ -14,8 +14,8 @@ def main():
     """
 
     while True:
-        raw = input('Please enter the board size (6-26, e.g. 10): ')
-        if raw.isdigit() and 6 <= int(raw) <= 26:
+        raw = input('Please enter the board size (6-10, e.g. 10): ')
+        if raw.isdigit() and 6 <= int(raw) <= 10:
             size = int(raw)
             break
         print('Invalid size, please try again')
