@@ -5,6 +5,10 @@ class Position:
   """
   
   def __init__(self, pos_X, pos_Y, type="."):
+    """
+    Contributed to by Emmanuel N
+    Initializes the Position object.
+    """
         self.pos_X = pos_X  
         self.pos_Y = pos_Y
         self.ship_types = ["b", "d","a", "s","c"]
@@ -12,23 +16,42 @@ class Position:
         self.type = type
         
   def getX(self):
+    """
+    Contributed to by Emmanuel N
+    """
       return self.pos_X
     
   def getY(self):
+    """
+    Contributed to by Emmanuel N
+    """
       return self.pos_Y
     
   def getType(self): 
+    """
+    Contributed to by Emmanuel N
+    """
       return self.type
       
   def setType(self, type):
+    """
+    Contributed to by Emmanuel N
+    """
       if type not in self.valid_types:
         raise ValueError("Invalid position") 
       self.type = type
       
   def isOpen(self):
+    """
+    Contributed to by Emmanuel N
+    Claimed Technique: 1
+    """
       return False if self.type in ("x", "o") else True
   
   def hit(self):
+    """
+    Contributed to by Emmanuel N
+    """
       if not self.isOpen():
         return None
       if self.type in self.ship_types:
