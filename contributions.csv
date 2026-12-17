@@ -1,0 +1,9 @@
+﻿student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
+A11-1,Arjun Aute,computer.py,Computer.shoot,1,8,yes,a8533c8f09e82a6bbdb3f2014bf154f1e59d49b7;906894551bbcacbc5ddcb9fa8a9d6cffd4736fab;7bec10769ff41caa3de558d954529afc2ee43da0;98409b7fef9ed415d5b0eb2ee611731a73cc61c2;ccf33788b653721b32ce0283c2927500580dce30,pair,Primary driver; Paired with A11-4; Finds open positions and shoots based on previous hits
+A11-1,Arjun Aute,main.py,main,2,11;13,no,d003094459619bbcd1ffca9a5739622b5863012e;a05b3a72a0f61f57063472803c69d49413e283f1;5a1996b355d8d566240c62f4458ef6b1722eea8c,individual,Runs the primary game loop
+A11-2,Brian Chaponan,battleship_board.py,Board.place_ship,1,,no,45ae67cb81dc04d37702f591feaae7052aaa12e4;8b0f10d8c16d7fbe84eca25dcc3b34430b5e9fa4,individual,Places a ship based on given arguments on the given Battleship Board
+A11-2,Brian Chaponan,battleship_board.py,Board.__str__,2,14,no,8b0f10d8c16d7fbe84eca25dcc3b34430b5e9fa4,individual,Returns a readable form of the given Battleship Board
+A11-3,Immama Khan,battleship.py,Player.shoot,1,2;3,no,bfb69676ed4ed51baefc4ecc91135087538691f6;906894551bbcacbc5ddcb9fa8a9d6cffd4736fab,individual,"Attempts a shot at an enemy position based on player input, after validation checks"
+A11-3,Immama Khan,battleship.py,check_bounds,2,,no,16d30fbd8183dedff4ffe1cf8a25bb26fffeffee;7091f562597ab1223658aa5dbc044124b0a14d3b,individual,Checks whether the inputted position is actually on the board of the given size
+A11-4,Emmanuel Nhira,battleship_board.py,Position.hit,1,,no,31270153211e6876692924f9721bbcb1b905a78d,individual,Hits the given position if it is considered open
+A11-4,Emmanuel Nhira,battleship_board.py,Position.isOpen,2,1,no,31270153211e6876692924f9721bbcb1b905a78d,individual,Checks if the parent Position is considered hit
