@@ -127,8 +127,16 @@ class Player:
             return position
     
     def getBoard(self):
-        """
-        Contributed to by Arjun A
-        """
+    """
+    Return the player's own board as a printable string.
+
+    The board is shown in full, including the player's ship letters, hits
+    ("x") and misses ("o"). It is prefixed with a "Your Board:" label.
+
+    Returns:
+        str: The label followed by the formatted board.
+
+    Contributed to by Arjun A
+    """
         
         return f'Your Board: \n {self.board} \n'
