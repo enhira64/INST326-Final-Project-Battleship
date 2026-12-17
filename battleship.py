@@ -18,8 +18,7 @@ def check_bounds(letter, number, size):
 class Player:
     def __init__(self, score=0, size=10):
         """
-        Contributed to by Immama K, Arjun A
-        (Immama) claimed technique: 2
+        Contributed to by Immama K, Arjun A.
         """
         
         self.score = score
@@ -34,7 +33,7 @@ class Player:
     def shoot(self, board):
         """
         Contributed to by Immama K, Arjun A
-        (Immama) claimed technique: 3
+        (Immama) claimed techniques: 2;3
         """
         
         letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
