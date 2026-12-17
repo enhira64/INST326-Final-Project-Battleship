@@ -11,6 +11,7 @@ class Computer():
         """
         self.score = 0
         self.mode = mode
+        self.size = size
         self.board = b.Board(size)
         self.mediumToggle = True
         self.directionToggle = 0
@@ -147,7 +148,7 @@ class Computer():
         Contributed to by Arjun A
         """
         
-        hidden = b.Board()
+        hidden = b.Board(self.size)
         for i in range(0, hidden.getBoardSize()):
             for j in range(0, hidden.getBoardSize()):
                 if self.board.positions[i][j].getType() in ['x', 'o']:
