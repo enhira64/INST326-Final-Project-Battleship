@@ -42,7 +42,7 @@ class Computer():
         if self.mode == 'Easy':
             while True:
                 row = random.randint(0, other.getBoardSize()-1)
-                col = random.randint(0, other.getBoardSize-1)
+                col = random.randint(0, other.getBoardSize()-1)
                 if other.positions[col][row].isOpen():
                     other.positions[col][row].hit()
                     break
