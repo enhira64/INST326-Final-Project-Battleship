@@ -36,6 +36,8 @@ class Computer():
     def shoot(self, otherPlayer):
         """
         Contributed to by Arjun A
+        Algorithm: Yes
+        Claimed Technique: 8
         """
         other = otherPlayer.board
         check = 0
